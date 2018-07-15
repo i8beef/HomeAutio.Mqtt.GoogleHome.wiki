@@ -16,9 +16,7 @@ Any "EXECUTE" intents sent will find mapped "command" topics in the config to de
 Note: If you can't guarantee the above MQTT assumptions talking directly to your device handlers, one would have to put something in between and publish to intermediate topics that "translate" to the device specific topics you need. This is beyond the scope of this project.
 
 ## OAuth
-This application contains a basic OAuth 2 server. Configuration of this server will take place in the `appsettings.json` file.
-
-Implements the Authorization Code flow.
+This application contains a basic OAuth 2 server. All configuration is in the `appsettings.json` file as "oauth" settings. It implements the Authorization Code flow.
 
 ## Google Action Account Linking
 When setting up the "Account linking" in the "Actions on Google" console, follow these instructions.
