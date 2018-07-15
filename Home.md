@@ -18,6 +18,20 @@ Note: If you can't guarantee the above MQTT assumptions talking directly to your
 ## OAuth
 This application contains a basic OAuth 2 server. Configuration of this server will take place in the `appsettings.json` file.
 
+Implements the Authorization Code flow.
+
+# Google Action Account Linking
+When setting up the "Account linking" in the "Actions on Google" console, follow these instructions.
+
+1. Select "OAuth" and "Authorization Code". 
+2. "Client ID" to the same value used in the config file for oauth.clientId.
+3. "Client secret" to the same value used in the config file for oauth.clientSecret.
+4. "Authorization URL" to your public URL of your application + "/connect/authorize".
+5. "Token URL" to your public URL of your application + "/connect/token".
+6. "Scopes" to "api".
+
+Note: The URLs are the ones exposed by this app. You will need to translate these as appropriate when proxying this app in nginx for SSL, etc. As an example, if your public URL is "https://test.com", and you are proxying this app in nginx as "/google", these URLs would be "https://test.com/google/connect/authorize" and "https://test.com/google/connect/token".
+
 ## Configuration
 The `appsettings.json` file contains basic application setup that needs to happen.
 
