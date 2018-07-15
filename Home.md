@@ -20,7 +20,7 @@ This application contains a basic OAuth 2 server. Configuration of this server w
 
 Implements the Authorization Code flow.
 
-# Google Action Account Linking
+## Google Action Account Linking
 When setting up the "Account linking" in the "Actions on Google" console, follow these instructions.
 
 1. Select "OAuth" and "Authorization Code". 
