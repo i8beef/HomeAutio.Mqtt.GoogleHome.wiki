@@ -5,7 +5,7 @@ All configuration is in the `appsettings.json` file as "broker" settings. Userna
 
 It makes some opinionated assumptions on how MQTT is used:
 
-1. Device command and state are represented as discrete topics (i.e., "device/blah/set" for changing state, and "device/blah" for reporting state). They don't have to follow this exact scheme, but the two topics MUST be discrete.
+1. Device command and state are represented as discrete topics (i.e., "device/blah/set" for changing state, and "device/blah" for reporting state). They don't have to follow this exact scheme, but the two topics _must_ be discrete.
 2. State topics are retained. This allows the app to bootstrap its internal state representation.
 3. No complex payloads (i.e., JSON), only simple values. Devices publish multiple state / commands it supports as discrete topics.
 
