@@ -1,6 +1,8 @@
-HomeAutio.Mqtt.GoogleHome is a configurable bridge between MQTT and Google Actions Smart Home API fulfillment for home automation purposes. It allows someone to setup their own Smart Home [Google Action](https://developers.google.com/actions/) fulfillment without the need for a cloud based service provider. It provides basic functionality of SYNC, QUERY, and EXECUTE intents, backed by MQTT.
+HomeAutio.Mqtt.GoogleHome is a configurable bridge between MQTT and Google Actions Smart Home API fulfillment for home automation purposes. It allows someone to setup their own Smart Home [Google Action](https://developers.google.com/actions/) fulfillment without the need for a cloud based service provider. It provides basic functionality of SYNC, QUERY, and EXECUTE intents, backed by MQTT. It also provides an OAuth implementation to fulfill that Google Action's requirement.
 
 ## MQTT
+All configuration is in the `appsettings.json` file as "broker" settings. Username and password can be null if not using authentication.
+
 It makes some opinionated assumptions on how MQTT is used:
 
 1. Device command and state are represented as discrete topics (i.e., "device/blah/set" for changing state, and "device/blah" for reporting state).
@@ -13,4 +15,22 @@ Any "EXECUTE" intents sent will find mapped "command" topics in the config to de
 
 Note: If you can't guarantee the above MQTT assumptions talking directly to your device handlers, one would have to put something in between and publish to intermediate topics that "translate" to the device specific topics you need. This is beyond the scope of this project.
 
+## OAuth
+This application contains a basic OAuth 2 server. Configuration of this server will take place in the `appsettings.json` file.
+
+Configuration Setting | Purpose
+--- | ---
+authority | The URL of your 
+requireSSL | Turn on/off the OAuth server requiring communication over SSL.
+clientId | The Client ID issued by your Actions to Google.
+clientSecret | The Client secret you will provide to the Goolge Actions config (Generating a GUID is sufficient).
+resourceName | The OAuth resource name. Can probably be left alone.
+subjectId | OAuth subject ID, basically only used internally, and can be any GUID.
+username | The username that you will login with during account linking in the Google Home App
+password | The password that you will login with during account linking in the Google Home App
+redirectUri | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
+signingCert.file | File path to an external certificate if you want to use your own cert for signing. Note, if null, the app will generate a cert at first run called "tempkey.rsa" in the app root
+signingCert.passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
+
 ## Configuration
+The `appsettings.json` file contains basic application setup that needs to happen.
