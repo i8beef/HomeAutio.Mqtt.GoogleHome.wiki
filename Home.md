@@ -18,9 +18,19 @@ Note: If you can't guarantee the above MQTT assumptions talking directly to your
 ## OAuth
 This application contains a basic OAuth 2 server. Configuration of this server will take place in the `appsettings.json` file.
 
+## Configuration
+The `appsettings.json` file contains basic application setup that needs to happen.
+
 Configuration Setting | Purpose
 --- | ---
-authority | The URL of your 
+deviceConfigFile | File path to the Google Device configuration file.
+googleHomeAgentUserId | The unique ID to identify your application to Google Actions.
+googleHomeHomeGraphApiKey | Your Google Home Graph API key, used for REQUEST_SYNC calls.
+brokerIp | MQTT Broker IP address.
+brokerPort | MQTT Broker port, usually 1883.
+brokerUsername | MQTT Broker username, if applicable.
+brokerPassword | MQTT Broker password, if applicable.
+authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server.
 requireSSL | Turn on/off the OAuth server requiring communication over SSL.
 clientId | The Client ID issued by your Actions to Google.
 clientSecret | The Client secret you will provide to the Goolge Actions config (Generating a GUID is sufficient).
@@ -31,6 +41,3 @@ password | The password that you will login with during account linking in the G
 redirectUri | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
 signingCert.file | File path to an external certificate if you want to use your own cert for signing. Note, if null, the app will generate a cert at first run called "tempkey.rsa" in the app root
 signingCert.passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
-
-## Configuration
-The `appsettings.json` file contains basic application setup that needs to happen.
