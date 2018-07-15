@@ -91,12 +91,12 @@ Types include:
 1. Value - Bidirectional, exact match, one-to-one mapping the value on one side will be translated to the value on the other.
 2. Range - Unidirectional numeric conversion of MQTT value to a static Google value. If the Google side matches during a command, it will pass through the original Google value as is, therefore combining with a prior Value based map with the same Google value may be necessary to ensure that it translates to a specific numeric value like below. This rule would ensure that a light that supports both "OnOff" and "Brightness" translates the Google "on" parameter to the payload "on" in an EXECUTE, but on a QUERY will fall through to the "range" value map, and map any value between 1 and 100 to "on: true" in the Google response:
 
-    { "type": "value", "mqtt": "on", "google": true },
-    { "type": "range", "mqttMin": 1.0, "mqttMax": 100.0, "google": true }
+`    { "type": "value", "mqtt": "on", "google": true },
+    { "type": "range", "mqttMin": 1.0, "mqttMax": 100.0, "google": true }`
 
 3. Static - Specifically for the special snowflake "CameraStream" intent, which maps things differently. Whenever Google sends an EXECUTE with a parameter marked with this, it will skip sending any MQTT message, but the EXECUTE result will return the specific static value specified. Note the missing "topic" for the state definition below:
 
-    "state": {
+`    "state": {
       "cameraStreamAccessUrl": {
         "topic": null,
         "googleType": "string",
@@ -104,4 +104,4 @@ Types include:
             { "type": "static", "google": "http://someUrlToACameraStream" }
         ]
       },
-      ...
+      ...`
