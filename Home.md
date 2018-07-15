@@ -18,7 +18,7 @@ Note: If you can't guarantee the above MQTT assumptions talking directly to your
 ## OAuth
 This application contains a basic OAuth 2 server. All configuration is in the `appsettings.json` file as "oauth" settings. It implements the Authorization Code flow.
 
-## Google Action Account Linking
+### Google Action Account Linking
 When setting up the "Account linking" in the "Actions on Google" console, follow these instructions.
 
 1. Select "OAuth" and "Authorization Code". 
