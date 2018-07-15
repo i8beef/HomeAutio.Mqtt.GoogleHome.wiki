@@ -48,6 +48,8 @@ The rest is a one to one mapping of the Google Actions API SYNC contract. ID is 
 ## Traits
 A device specifies what "traits" it exposes, as per the [Google Traits](https://developers.google.com/actions/smarthome/traits/) specification. These traits in turn specify what Commands the device supports, and what State it exposes, and Attributes that are specific to the trait (specifically currently used for Modes, Toggles, and CameraStreams).
 
+**Note:** Just because a trait says it exposes a command or a state, does not mean you _have to_ expose it here. It just means that QUERY and EXECUTE intents for these will be ignored.
+
 ### Attributes
 Attributes share the same schema as the Google Actions API contract. They are just split up per trait. Please see the [trait documentation](https://developers.google.com/actions/smarthome/traits/) for what you might need to put here. It is NULL by default for most traits, as it isn't needed.
 
@@ -60,3 +62,46 @@ In the above example, the command "action.devices.commands.OnOff" supports a par
 
     "commands": { "action.devices.commands.SetModes": { "updateModeSettings.input source": "someTopic/set" } }
 
+### State
+States provide the mappings from Google Actions API state values and MQTT topics/values. The keys of the mapping are the State parameters as defined in Google's Trait documents, and much like Commands, complex state parameters are flattened and "." delimited.
+
+Values are a an object with the following format:
+
+    "state": {
+      "currentModeSettings.input source": {
+        "topic": "harmony/default/activity",
+        "googleType": "string",
+        "valueMap": [
+          { "mqtt": "Watch TV", "type": "value", "google": "tv" },
+          { "mqtt": "Watch Shield TV", "type": "value", "google": "media player" },
+          { "mqtt": "Play PS4", "type": "value", "google": "game console" },
+          { "mqtt": "PowerOff", "type": "value", "google": "off" }
+        ]
+      }
+    }
+
+In this case, the state parameter "currentModeSettings.input source" is mapped to get its value from the MQTT topic "harmony/default/activity". It specifies that Google will expect this value to be a "string". And it provides "Value Maps" (See below) that translate values that MQTT might have to values that are valid for Google.
+
+### Value Maps
+Value maps allow for translation of values from MQTT to Google, as well as from Google back to MQTT payloads for Commands. There are a few types of these in the application that fit my needs, but hopefully are generic enough to be helpful to others. If these don't meet your needs, you'll need to put some intermediary between the values published by this app and your actual MQTT topics to translate. Without any of these in place, it is assumed the MQTT values will match Google's expectations.
+
+When evaluated for translating incoming Commands, or internal State values to fulfill a QUERY intent, these will be evaluated in the order they are defined, and the first match wins. In all cases, the MQTT value is expected 
+
+Types include:
+1. Value - Bidirectional, exact match, one-to-one mapping the value on one side will be translated to the value on the other.
+2. Range - Unidirectional numeric conversion of MQTT value to a static Google value. If the Google side matches during a command, it will pass through the original Google value as is, therefore combining with a prior Value based map with the same Google value may be necessary to ensure that it translates to a specific numeric value like below. This rule would ensure that a light that supports both "OnOff" and "Brightness" translates the Google "on" parameter to the payload "on" in an EXECUTE, but on a QUERY will fall through to the "range" value map, and map any value between 1 and 100 to "on: true" in the Google response:
+
+    { "type": "value", "mqtt": "on", "google": true },
+    { "type": "range", "mqttMin": 1.0, "mqttMax": 100.0, "google": true }
+
+3. Static - Specifically for the special snowflake "CameraStream" intent, which maps things differently. Whenever Google sends an EXECUTE with a parameter marked with this, it will skip sending any MQTT message, but the EXECUTE result will return the specific static value specified. Note the missing "topic" for the state definition below:
+
+    "state": {
+      "cameraStreamAccessUrl": {
+        "topic": null,
+        "googleType": "string",
+        "valueMap": [
+            { "type": "static", "google": "http://someUrlToACameraStream" }
+        ]
+      },
+      ...
