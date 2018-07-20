@@ -49,13 +49,19 @@ oauth.signingCert.passPhrase | Pass phrase to use for decryption of signing cert
 oauth.clients | Array of Client information
 oauth.resources | Array of Resources
 oauth.users | Array of Users
+
+Client Setting | Purpose
 --- | ---
 oauth.clients.clientId | The Client ID issued by your Actions to Google.
 oauth.clients.clientSecret | The Client secret you will provide to the Goolge Actions config (Generating a GUID is sufficient).
 oauth.clients.clientName | The Client name. Can be left default: Google Actions Client
 oauth.clients.allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
+
+Resource Setting | Purpose
 --- | ---
 oauth.resources.resourceName | The OAuth resource name. Can be left default.
+
+User Setting | Purpose
 --- | ---
 oauth.users.subjectId | OAuth subject ID, basically only used internally, and can be any GUID.
 oauth.users.username | The username that you will login with during account linking in the Google Home App
