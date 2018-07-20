@@ -26,7 +26,7 @@ When setting up the "Account linking" in the "Actions on Google" console, follow
 3. "Client secret" to the same value used in the config file for oauth.clientSecret.
 4. "Authorization URL" to your public URL of your application + "/connect/authorize".
 5. "Token URL" to your public URL of your application + "/connect/token".
-6. "Scopes" to "api".
+6. "Scopes" to "api offline_access".
 
 Note: The URLs are the ones exposed by this app. You will need to translate these as appropriate when proxying this app in nginx for SSL, etc. As an example, if your public URL is "https://test.com", and you are proxying this app in nginx as "/google", these URLs would be "https://test.com/google/connect/authorize" and "https://test.com/google/connect/token".
 
