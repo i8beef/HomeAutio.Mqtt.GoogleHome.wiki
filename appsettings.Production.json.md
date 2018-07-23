@@ -31,27 +31,27 @@ serviceAccountFile | Google ServiceAccount file for enabling willReportState. (s
 
 Setting | Usage
 --- | ---
-oauth.authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server.
-oauth.requireSSL | Turn on/off the OAuth server requiring communication over SSL.
-oauth.signingCert.file | File path to an external certificate if you want to use your own cert for signing. Note, if null, the app will generate a cert at first run called "tempkey.rsa" in the app root
-oauth.signingCert.passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
-oauth.clients | Array of Client information
-oauth.resources | Array of Resources
-oauth.users | Array of Users
+authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server.
+requireSSL | Turn on/off the OAuth server requiring communication over SSL.
+signingCert.file | File path to an external certificate if you want to use your own cert for signing. Note, if null, the app will generate a cert at first run called "tempkey.rsa" in the app root
+signingCert.passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
+clients | Array of Client information
+resources | Array of Resources
+users | Array of Users
 
-Client Setting | Purpose
+Client Setting | Usage
 --- | ---
-oauth.clients.clientId | The Client ID issued by your Actions to Google.
-oauth.clients.clientSecret | The Client secret you will provide to the Goolge Actions config (Generating a GUID is sufficient).
-oauth.clients.clientName | The Client name. Can be left default: Google Actions Client
-oauth.clients.allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
+clientId | The Client ID issued by your Actions to Google.
+clientSecret | The Client secret you will provide to the Goolge Actions config (Generating a GUID is sufficient).
+clientName | The Client name. Can be left default: Google Actions Client
+allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
 
-Resource Setting | Purpose
+Resource Setting | Usage
 --- | ---
-oauth.resources.resourceName | The OAuth resource name. Can be left default.
+resourceName | The OAuth resource name. Can be left default.
 
-User Setting | Purpose
+User Setting | Usage
 --- | ---
-oauth.users.subjectId | OAuth subject ID, basically only used internally, and can be any GUID.
-oauth.users.username | The username that you will login with during account linking in the Google Home App
-oauth.users.password | The password that you will login with during account linking in the Google Home App
+subjectId | OAuth subject ID, basically only used internally, and can be any GUID.
+username | The username that you will login with during account linking in the Google Home App
+password | The password that you will login with during account linking in the Google Home App
