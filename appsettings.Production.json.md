@@ -10,7 +10,7 @@ googleHomeGraph | Google Home Graph API settings for enabling REQUEST_SYNC and w
 oauth | OAuth related settings for authentication and authorization.
 Serilog | Logging related configuration. The only two Serilog appenders included are Console and RollingFile. See Serilog configuration for more information.
 
-### MQTT Settings
+## MQTT Settings
 
 Setting | Usage
 --- | ---
@@ -19,7 +19,7 @@ brokerPort | MQTT Broker port, usually 1883.
 brokerUsername | MQTT Broker username, if applicable.
 brokerPassword | MQTT Broker password, if applicable.
 
-### GoogleHomeGraph
+## GoogleHomeGraph
 
 Setting | Usage
 --- | ---
@@ -27,7 +27,7 @@ agentUserId | The unique ID to identify your application to Google Actions.
 apiKey | Your Google Home Graph API key, used for REQUEST_SYNC calls. (see: [Google documentation](https://developers.google.com/actions/smarthome/create#request-sync))
 serviceAccountFile | Google ServiceAccount file for enabling willReportState. (see: [Google documentation](https://developers.google.com/actions/smarthome/report-state))
 
-### OAuth
+## OAuth
 
 Setting | Usage
 --- | ---
@@ -39,6 +39,8 @@ clients | Array of Client information
 resources | Array of Resources
 users | Array of Users
 
+### Clients
+
 Client Setting | Usage
 --- | ---
 clientId | The Client ID issued by your Actions to Google.
@@ -46,9 +48,13 @@ clientSecret | The Client secret you will provide to the Goolge Actions config (
 clientName | The Client name. Can be left default: Google Actions Client
 allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
 
+### Resources
+
 Resource Setting | Usage
 --- | ---
 resourceName | The OAuth resource name. Can be left default.
+
+### Users
 
 User Setting | Usage
 --- | ---
