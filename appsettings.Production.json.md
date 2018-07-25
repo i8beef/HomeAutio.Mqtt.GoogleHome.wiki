@@ -34,8 +34,7 @@ Setting | Usage
 authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server, and used as a base address for the client to find the openid configuration for the built in identity server. That is, this should reflect the *full* public path to your application, such as "https://your.dyndns.com/google/home", or wherever you proxy that app through nginx.
 publicOrigin | The public URL of your application. Note that IdentityServer4 will combine this with the application's "PathBase" to form the URLs for the openid configuration. That is, this should be the public host address for your app, such as "https://your.dyndns.com", without any other paths tagged on.
 requireSSL | Turn on/off the OAuth server requiring communication over SSL.
-signingCert.file | File path to an external certificate if you want to use your own cert for signing. Note, if null, the app will generate a cert at first run called "tempkey.rsa" in the app root
-signingCert.passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
+signingCerts | Array of information for signing certificates. See below for more information.
 clients | Array of Client information
 resources | Array of Resources
 users | Array of Users
@@ -62,3 +61,24 @@ User Setting | Usage
 subjectId | OAuth subject ID, basically only used internally, and can be any GUID.
 username | The username that you will login with during account linking in the Google Home App
 password | The password that you will login with during account linking in the Google Home App
+
+
+## Signing Certificates
+
+The OAuth implementation requires signing certificates for token validation. If none are provided in the `appsettings.Production.json` file under `oauth.signingCerts`, it will fall back to generating a "developer" key in `config/tempkey.rsa`. It is highly recommended you replace this with a long lived signing key instead.
+
+Signing Key Setting | Usage
+--- | ---
+file | File path to an external certificate if you want to use your own cert for signing. Usually something like `config/signingKey.pfx`
+passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
+
+To generate a new signing cert you can execute the following on a Linux box. You only really need the resulting `.pfx`.
+
+```
+#!/bin/bash
+
+openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout signingKey.key -out signingKey.crt -subj "/CN=some.domain.com" -days 3650
+openssl pkcs12 -export -out signingKey.pfx -inkey signingKey.key -in signingKey.crt -certfile signingKey.crt
+```
+
+This creates a certificate with a 10-year expiration date. You can adjust as needed. In the event that your certificate expires and you need to replace it with a new one, you can have multiple certificate records in the config file. Only the first one will be used for signing, but any additional ones will be valid for signature verification. After a day or two, any clients with live tokens should have already refreshed and gotten new tokens, and the old certificate and its configuration record can be removed.
