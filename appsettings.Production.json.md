@@ -41,6 +41,8 @@ users | Array of Users
 
 ### Clients
 
+The client information that you will need to get from the Google Actions Console. 
+
 Client Setting | Usage
 --- | ---
 clientId | The Client ID issued by your Actions to Google.
@@ -50,11 +52,15 @@ allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's s
 
 ### Resources
 
+The OAuth resource that is used for Token scopes, etc. You probably don't want to change this.
+
 Resource Setting | Usage
 --- | ---
 resourceName | The OAuth resource name. Can be left default.
 
 ### Users
+
+These are the valid users that you can use when linking in the Google Home app. You only need one, but can do more if you want. Subject ID just needs to be unique, and be left as a blank GUID (or any value actually) if you'd like.
 
 User Setting | Usage
 --- | ---
