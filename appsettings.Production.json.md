@@ -31,7 +31,8 @@ serviceAccountFile | Google ServiceAccount file for enabling willReportState. (s
 
 Setting | Usage
 --- | ---
-authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server.
+authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server, and used as a base address for the client to find the openid configuration for the built in identity server. That is, this should reflect the *full* public path to your application, such as "https://your.dyndns.com/google/home", or wherever you proxy that app through nginx.
+publicOrigin | The public URL of your application. Note that IdentityServer4 will combine this with the application's "PathBase" to form the URLs for the openid configuration. That is, this should be the public host address for your app, such as "https://your.dyndns.com", without any other paths tagged on.
 requireSSL | Turn on/off the OAuth server requiring communication over SSL.
 signingCert.file | File path to an external certificate if you want to use your own cert for signing. Note, if null, the app will generate a cert at first run called "tempkey.rsa" in the app root
 signingCert.passPhrase | Pass phrase to use for decryption of signing cert private key, if needed
