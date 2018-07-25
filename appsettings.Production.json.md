@@ -21,9 +21,13 @@ brokerPassword | MQTT Broker password, if applicable.
 
 ## GoogleHomeGraph
 
+Google allows the app to call an API called "Google Home Graph" to perform some operations like requesting a SYNC operation, or supporting "reportState" which will push updates to Google instead of it having to QUERY for them.
+
+Agent User ID is required! The others are not, but will require some extra setup (see links below) if you want to use those features.
+
 Setting | Usage
 --- | ---
-agentUserId | The unique ID to identify your application to Google Actions.
+agentUserId | **Required.** The unique ID to identify your application to Google Actions.
 apiKey | Your Google Home Graph API key, used for REQUEST_SYNC calls. (see: [Google documentation](https://developers.google.com/actions/smarthome/create#request-sync))
 serviceAccountFile | Google ServiceAccount file for enabling willReportState. (see: [Google documentation](https://developers.google.com/actions/smarthome/report-state))
 
