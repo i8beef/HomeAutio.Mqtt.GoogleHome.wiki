@@ -1,4 +1,4 @@
-This application needs to be registered with Google as an Action.
+This application needs to be registered with Google as an Action. Make sure you do this with an account that is linked to your Google Home!
 
 Prior to doing this, you *must* have done the following:
 
@@ -22,3 +22,19 @@ To register your app, go to [Google Actions Console](https://console.actions.goo
 # Account Linking
 
 Account linking sets up the OAuth 2 linking to this application.
+
+1. In the [Google Actions Console](https://console.actions.google.com/), click on "Account Linking" under "Advanced Options".
+2. Select "No, I only want to allow account creation on my website".
+3. For "Linking Type", select "OAuth" and "Authorization Code".
+4. For "Client Information" you will need to add the following.
+a. "Client ID" and "Client Secret" should be the values in your `appsettings.Production.json` configuration file, specified in the "oauth:clients" configuration element. 
+b. "Authorization URL" should be the the publicly accessible route to `connect/authorize`, for example `https://mydomain.com/google/home/connect/authorize`
+c. "TokenURL" should be the the publicly accessible route to `connect/token`, for example `https://mydomain.com/google/home/connect/token`
+5. "Configure your client" allows you to specify requested OAuth scropes. You must add two: "api" and "offline_access"
+6. "Testing instructions" can just be anything, like "Login" or "Test", etc.
+
+# Entering Test Mode
+
+If all of this has been setup correctly, you should be able to click on "Actions" in the menu again, and click on "Test" in the upper right. This should expose the application in your Google Home app on your phone. Now when you go into the Google Home app and go to "Home Control" from the menu, and then click the "Add Device" button, you should see something like "[test] your app name" show up as a linking option. Click on this, and it should take you to the login screen for the app, where you put in the credentials you set in the `appsettings.Production.json` file. It'll ask you to allow Google to have access to some things, which you can just agree to, and then you should see your devices populate for assignment to rooms, etc.
+
+At this point, you should be able to ask Google to "turn on the X" or whatever you setup in your `googleDevices.json` file, and see the configured MQTT message get sent.
