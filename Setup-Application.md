@@ -30,7 +30,6 @@ This app runs on port 5000. This needs to be mapped to an exposed port. There is
 
 Mount | Usage
 --- | ---
-/app/appsettings.Production.json | Override of default configuration (required)
 /app/config | Directory the app will use to write stored tokens (tokens.json), OAuth signing key config if not using your own (tempkey.rsa), and where googleDevices.json should be housed.
 /app/logs | Logs directory
 
