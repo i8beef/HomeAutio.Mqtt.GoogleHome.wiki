@@ -1,4 +1,4 @@
-This app has a default `appsettings.json` file that can be used as a template. Anything put in an `appsettings.Production.json` file next to it will override that base config file.
+This app has a default `appsettings.json` file that can be used as a template. Anything put in an `appsettings.Production.json` file will override that base config file.
 
 The file is arranged into sections to keep related config properties next to each other.
 
