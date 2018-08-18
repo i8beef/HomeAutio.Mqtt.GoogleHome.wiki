@@ -1,6 +1,6 @@
 This application is distributed in [Docker](https://hub.docker.com/r/i8beef/homeautio.mqtt.googlehome/).
 
-`docker run --restart=always --name homeautio.mqtt.googlehome --user=1000 -dit -p 5000:5000 -v appsettings.Production.json:/app/appsettings.Production.json:ro -v config:/app/config -v logs:/app/logs -e ASPNETCORE_PATHBASE="/google/home" -e TZ=America/New_York i8beef/homeautio.mqtt.googlehome:latest`
+`docker run --restart=always --name homeautio.mqtt.googlehome --user=1000 -dit -p 5000:5000 -v config:/app/config -v logs:/app/logs -e ASPNETCORE_PATHBASE="/google/home" -e TZ=America/New_York i8beef/homeautio.mqtt.googlehome:latest`
 
 ## Settings
 ### Ports
