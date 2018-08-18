@@ -38,3 +38,11 @@ Mount | Usage
 Environment Var | Usage
 --- | ---
 ASPNETCORE_PATHBASE | This provides the root path of the nginx mapping to the application. So if you map "/google/home" to the the Docker image's endpoint, you'd use `-e ASPNETCORE_PATHBASE="/google/home"`. Not needed if you are exposing the app's root as the root of the host's web server directly.
+
+# Configuration
+
+The following files need to be created in the `config` directory. Pay special attention to the notes on the appsettings.Production.json documentation around signing certificate generation. *You almost certainly want to do that.*
+
+1. See [appsettings.Production.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/appsettings.Production.json).
+2. See [googleDevice.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/GoogleDevices.json-Configuration-File).
+3. (Optional) A file for Google Home Graph Service Account, if you decide to use Report State.
