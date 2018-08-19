@@ -43,6 +43,6 @@ ASPNETCORE_PATHBASE | This provides the root path of the nginx mapping to the ap
 
 The following files need to be created in the `config` directory. Pay special attention to the notes on the appsettings.Production.json documentation around signing certificate generation. *You almost certainly want to do that.*
 
-1. See [appsettings.Production.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/appsettings.Production.json).
-2. See [googleDevice.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/GoogleDevices.json-Configuration-File).
+1. See [appsettings.Production.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-appsettings.Production.json).
+2. See [googleDevice.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-GoogleDevices.json).
 3. (Optional) A file for Google Home Graph Service Account, if you decide to use Report State.
