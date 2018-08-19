@@ -31,4 +31,4 @@ When setting up the "Account linking" in the "Actions on Google" console, follow
 Note: The URLs are the ones exposed by this app. You will need to translate these as appropriate when proxying this app in nginx for SSL, etc. As an example, if your public URL is "https://test.com", and you are proxying this app in nginx as "/google", these URLs would be "https://test.com/google/connect/authorize" and "https://test.com/google/connect/token".
 
 ## Configuration
-See [appsettings.Production.json](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/appsettings.Production.json).
+See [Setup](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup).
