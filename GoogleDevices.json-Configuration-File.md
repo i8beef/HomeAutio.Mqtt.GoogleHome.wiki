@@ -4,6 +4,8 @@ The `googleDevice.json` file provides configuration of the devices that this app
 2. Mapping of [Google Traits](https://developers.google.com/actions/smarthome/traits/) and their exposed Commands and States to MQTT topics.
 3. Value mappings that allow for dynamic configuration of value and type conversions from and to MQTT to Google Actions values.
 
+Note: Changes to this file will require a restart of the application for those to take effect.
+
 ## Metadata
 Metadata generally follows the same structure that Google expects to be returned by a [SYNC intent](https://developers.google.com/actions/smarthome/create#provide-fulfillment), with a few changes.
 
