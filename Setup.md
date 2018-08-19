@@ -9,7 +9,7 @@ Setup involves three large steps.
 3. Configure `appsettings.Production.json`.
 4. Create `config/googleDevices.json` file.
 
-See: [Setup Application](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup-Application)
+See: [Setup Application](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup:-Application)
 
 ### Proxy
 
@@ -18,7 +18,7 @@ See: [Setup Application](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wik
 3. Install NGinX (or some other proxy setup) listening on port 443, using the LetsEncrypt certificates.
 4. Configure NGinX to proxy a `location` like `/google/home` to the application running at port `5000`.
 
-See: [Setup Proxy](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup-Proxy)
+See: [Setup Proxy](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup:-Proxy)
 
 ### Google Actions Console
 
@@ -26,4 +26,4 @@ See: [Setup Proxy](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setu
 2. Start testing of app in Google Actions.
 3. Open Google Home application, and link `[test] YourAppName`.
 
-See: [Setup Google Actions Console](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup-Google-Actions-Console)
+See: [Setup Google Actions Console](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Setup:-Google-Actions-Console)
