@@ -38,3 +38,39 @@ c. "TokenURL" should be the the publicly accessible route to `connect/token`, fo
 If all of this has been setup correctly, you should be able to click on "Actions" in the menu again, and click on "Test" in the upper right. This should expose the application in your Google Home app on your phone. Now when you go into the Google Home app and go to "Home Control" from the menu, and then click the "Add Device" button, you should see something like "[test] your app name" show up as a linking option. Click on this, and it should take you to the login screen for the app, where you put in the credentials you set in the `appsettings.Production.json` file. It'll ask you to allow Google to have access to some things, which you can just agree to, and then you should see your devices populate for assignment to rooms, etc.
 
 At this point, you should be able to ask Google to "turn on the X" or whatever you setup in your `googleDevices.json` file, and see the configured MQTT message get sent.
+
+# Maintaining Test mode
+
+Google does not allow apps to remain in test mode for more than a month or two, so eventually it will expire and your test project will disappear from your Google Home app. To maintain this, you need to download the [gactions CLI](https://developers.google.com/actions/tools/gactions-cli) utility, and set it up to run on a schedule.
+
+Download the utility and put it somewhere you can execute it. Create the following script to call it, replacing `YOURPROJECTID` with your project id from the Google Actions Console:
+
+```
+#!/bin/sh
+./gactions test --action_package action.json --project YOURPROJECTID --preview_mins 9999999
+```
+
+Now create an `action.json` file as well. You can generate a basic template for this from `gactions` itself, but for a smart home action its probably easier to just copy this and modify it replacing `YOUR.PUBLIC.URL` with the public root location of this application. For instance, if your public DDNS address is `test.ddns.com`, and you host this application through the proxy at `/google/home` on at that address, this would be `https://test.ddns.com/google/home/smarthome`:
+
+```
+{
+  "actions": [
+    {
+      "description": "Home Automation",
+      "name": "actions.devices",
+      "fulfillment": {
+        "conversationName": "automation"
+      }
+    }
+  ],
+  "conversations": {
+    "automation": {
+      "name": "automation",
+      "url": "https://YOUR.PUBLIC.URL/smarthome"
+    }
+  },
+  "locale": "en"
+}
+```
+
+Finally, setup a CRON rule to run the shell script above on a schedule, such as monthly.
