@@ -50,6 +50,12 @@ Download the utility and put it somewhere you can execute it. Create the followi
 ./gactions test --action_package action.json --project YOURPROJECTID --preview_mins 9999999
 ```
 
+Set the script to be executable.
+
+```
+sudo chmod +x SCRIPTNAME
+```
+
 Now create an `action.json` file as well. You can generate a basic template for this from `gactions` itself, but for a smart home action its probably easier to just copy this and modify it replacing `YOUR.PUBLIC.URL` with the public root location of this application. For instance, if your public DDNS address is `test.ddns.com`, and you host this application through the proxy at `/google/home` on at that address, this would be `https://test.ddns.com/google/home/smarthome`:
 
 ```
@@ -72,5 +78,7 @@ Now create an `action.json` file as well. You can generate a basic template for 
   "locale": "en"
 }
 ```
+
+You will have to run the script created above at least once manually to complete the authentication flow (just run it and follow directions).
 
 Finally, setup a CRON rule to run the shell script above on a schedule, such as monthly.
