@@ -53,6 +53,7 @@ clientId | The Client ID issued by your Actions to Google.
 clientSecret | The Client secret you will provide to the Goolge Actions config (Generating a GUID is sufficient).
 clientName | The Client name. Can be left default: Google Actions Client
 allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
+refreshTokenLifetime | Optionally specifies how long Google Home's connection will survive without making a request. Set to 30 (days) by default, but can be set to a higher number if you don't use your Google Home much (i.e., 365 for a year, etc.)
 
 ### Resources
 
