@@ -28,8 +28,7 @@ Agent User ID is required! The others are not, but will require some extra setup
 Setting | Usage
 --- | ---
 agentUserId | **Required.** The unique ID to identify your application to Google Actions.
-apiKey | Your Google Home Graph API key, used for REQUEST_SYNC calls. (see: [Google documentation](https://developers.google.com/actions/smarthome/create#request-sync))
-serviceAccountFile | Google ServiceAccount file for enabling willReportState. (see: [Google documentation](https://developers.google.com/actions/smarthome/report-state))
+serviceAccountFile | Google ServiceAccount file for enabling REQUEST_SYNC and willReportState. (see: [Google documentation](https://developers.google.com/actions/smarthome/report-state))
 
 ## OAuth
 
