@@ -41,7 +41,7 @@ At this point, you should be able to ask Google to "turn on the X" or whatever y
 
 # Maintaining Test mode
 
-Google does not allow apps to remain in test mode for more than a month or two, so eventually it will expire and your test project will disappear from your Google Home app. To maintain this, you need to download the [gactions CLI](https://developers.google.com/actions/tools/gactions-cli) utility, and set it up to run on a schedule.
+To maintain test mode, and publish changes to your Action, Google supplies a command line utility called [gactions CLI](https://developers.google.com/actions/tools/gactions-cli). This is now optional, as Google's Action Console will also let you start an app in test mode now.
 
 Download the utility and put it somewhere you can execute it. Create the following script to call it, replacing `YOURPROJECTID` with your project id from the Google Actions Console:
 
@@ -81,4 +81,4 @@ Now create an `action.json` file as well. You can generate a basic template for 
 
 You will have to run the script created above at least once manually to complete the authentication flow (just run it and follow directions).
 
-Finally, setup a CRON rule to run the shell script above on a schedule, such as monthly.
+According to Google, this should now be optional as the default for putting an app in test mode is for it to remain there indefinitely. However, if you have problems with this, you can use this utility script to reenable it by script, etc.
