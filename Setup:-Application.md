@@ -8,6 +8,21 @@ All configuration is expected by default to be in an app-relative `config` direc
 2. `googleDevices.json` - Provides device configuration including MQTT mappings, etc. A sample is provided in the application, but application will start without one (i.e., with no devices configured). Actual path is configurable in appsettings if you want to change it.
 3. `signingCert.pfx` - (Recommended) If you want to use your own generated signing certificate you should put them in this directory and configure them in `appsettings.production.json`. The app will start without this configuration, and generate a temporary key, but you shouldn't use that beyond testing.
 
+Signing certificates can be added to the config like below. You can add multiple signing certificates to allow for rolling out new certs if your original is about to expire. The first certificate specified in the array will always be the current active signing certificate, but when its close to expiration, you can add a new certificate as the first item in the array, and the old certificate will remain active for message validation until its expiration so that consumers can roll over to the new signing certificate seamlessly.
+
+```
+{
+  "oauth": {
+    "signingCerts": [
+      {
+        "file": "config/signingKey.pfx",
+        "passPhrase": "yourKeyPassword"
+       }
+    ]
+  }
+}
+```
+
 In addition, after first start you should see some other files show up here as the application writes them out:
 
 1. `tempkey.rsa` - If you don't provide a signing certificate, this file will be generated to hold an automatically generated signing certificate so it persists between app restarts. Note that this has a very short expiration though, so if you want a stable implementation, you'll want to provide your own certificate.
