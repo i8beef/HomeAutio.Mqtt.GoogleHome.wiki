@@ -18,6 +18,45 @@ brokerIp | MQTT Broker IP address.
 brokerPort | MQTT Broker port, usually 1883.
 brokerUsername | MQTT Broker username, if applicable.
 brokerPassword | MQTT Broker password, if applicable.
+brokerUseTls | Whether TLS should be enabled or not.
+brokerTlsSettings | TLS settings to use when TLS is enabled.
+
+### MQTT Broker TLS Settings
+
+When using TLS with the broker, additional settings can be specified.
+
+```
+{
+  "mqtt": {
+    "brokerUseTls": true,
+    "brokerTlsSettings": {
+      "allowUntrustedCertificates": false,
+      "ignoreCertificateChainErrors": false,
+      "ignoreCertificateRevocationErrors": false,
+      "protocol": "Tls12",
+      "certificates": [
+        {
+          "file": "",
+          "passPhrase": ""
+        }
+      ]
+    }
+  }
+}
+```
+
+Setting | Usage
+--- | ---
+allowUntrustedCertificates| Whether to ignore untrusted certificate errors.
+ignoreCertificateChainErrors| Whether to ignore certificate chain errors.
+ignoreCertificateRevocationErrors| Whether to ignore certificate revocation errors.
+protocol| TLS protocol to use, one of 1.0, 1.1, or 1.2
+certificates| Array of information for certificates. Can be a CA certificate for verification, or certificates used for certificate auth in MQTT. See below for more information.
+
+Certificate Setting | Usage
+--- | ---
+file | File path to an external certificate. Usually something like `config/signingKey.pfx`
+passPhrase | Pass phrase to use for decryption of cert private key, if needed. Usually only used for certificate auth.
 
 ## GoogleHomeGraph
 
