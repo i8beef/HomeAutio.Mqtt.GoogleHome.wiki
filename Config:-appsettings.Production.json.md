@@ -33,7 +33,7 @@ When using TLS with the broker, additional settings can be specified.
       "allowUntrustedCertificates": false,
       "ignoreCertificateChainErrors": false,
       "ignoreCertificateRevocationErrors": false,
-      "protocol": "Tls12",
+      "protocol": "1.2",
       "certificates": [
         {
           "file": "",
@@ -50,7 +50,7 @@ Setting | Usage
 allowUntrustedCertificates| Whether to ignore untrusted certificate errors.
 ignoreCertificateChainErrors| Whether to ignore certificate chain errors.
 ignoreCertificateRevocationErrors| Whether to ignore certificate revocation errors.
-protocol| TLS protocol to use, one of 1.0, 1.1, or 1.2
+protocol| TLS protocol to use, one of 1.0, 1.1, or 1.2. Defaults to 1.2.
 certificates| Array of information for certificates. Can be a CA certificate for verification, or certificates used for certificate auth in MQTT. See below for more information.
 
 Certificate Setting | Usage
