@@ -6,6 +6,23 @@ The `googleDevice.json` file provides configuration of the devices that this app
 
 Note: Changes to this file will require a restart of the application for those to take effect.
 
+## JSON Structure
+The JSON file is functionally a dictionary of device ID to device metadata.
+
+    {
+        "idExample": {
+          "id": "idExample",
+          "type": "action.devices.types.LIGHT",
+          ...
+        },
+        "idExample2": {
+          "id": "idExample2",
+          "type": "action.devices.types.LIGHT",
+          ...
+        },
+        ...
+    }
+
 ## Metadata
 Metadata generally follows the same structure that Google expects to be returned by a [SYNC intent](https://developers.google.com/actions/smarthome/create#provide-fulfillment), with a few changes.
 
