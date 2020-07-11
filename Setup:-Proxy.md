@@ -9,9 +9,14 @@ However, below is the proxy configuration I use to expose my Docker image in ngi
     proxy_pass http://192.168.1.x:5000;
     proxy_set_header X-Real-IP $remote_addr;
 
+    proxy_buffers 8 16k;
+    proxy_buffer_size 16k;
     proxy_http_version 1.1;
     proxy_set_header Upgrade $http_upgrade;
     proxy_set_header Connection $http_connection;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
   }
 ```
 
