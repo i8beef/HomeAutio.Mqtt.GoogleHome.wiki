@@ -82,7 +82,9 @@ In the above example, the command "action.devices.commands.OnOff" supports a par
     "commands": { "action.devices.commands.SetModes": { "updateModeSettings.input source": "someTopic/set" } }
 
 #### Commands Delegation (beta)
-Command handling can be delegated to an external handler. When delegated, the command parameters, if any, will be sent as a JSON string to the MQTT topic specified for an external system to process. If no parameters are passed by Google, the payload will be empty. A SUCCESS response will be immediately returned to Google in this case. Any expected state response Google might expect will NOT be sent at this time due to the asynchronous nature of this approach and not having the state information, or per command transform rules to generate such a response. The repercussions of this are currently under investigation, but it should still allow the handling application to take the correct actions.
+Command handling can be delegated to an external handler. When delegated, the command parameters, if any, will be sent as a JSON string to the MQTT topic specified for an external system to process. If no parameters are passed by Google, the payload will be empty. No value mapping or other manipulations will occur, the command parameters will be sent verbatim as they arrive from Google.
+
+A SUCCESS response will be immediately returned to Google in this case. Any expected state response Google might expect will NOT be sent at this time due to the asynchronous nature of this approach and not having the state information, or per command transform rules to generate such a response. The repercussions of this are currently under investigation, but it should still allow the handling application to take the correct actions.
 
 To delegate command handling and re-publish the incoming command to an MQTT topic, include a "_" mapping in the command setup. It is *recommended* that you use *either* a command delegate, or the normal state publishing approach, and not both, but the app will allow these to coexist.
 
