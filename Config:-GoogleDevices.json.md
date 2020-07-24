@@ -139,11 +139,11 @@ Types include:
     }
     ```
 
-4. Celcius - Used for places where a given MQTT value is in farenheight and must be converted to celcius for Google, and back to farenheight on the incoming command.
+4. Celsius - Used for places where a given MQTT value is in Fahrenheit and must be converted to Celsius for Google, and back to Fahrenheit on the incoming command. Note you only need this if your MQTT measurements are NOT in Celsius already. Google requires Celsius as a standard on its reported temperatures.
 
     ```
     "valueMap": [
-      { "type": "celcius" }
+      { "type": "celsius" }
     ]
     ```
 
