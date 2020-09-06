@@ -1,5 +1,7 @@
 Google will require that you expose the application through SSL/TLS on port 443. This app does not expose functionality for configuring an SSL certificate and exposing it directly, so you are expected to configure an nginx proxy that handles the SSL setup. Setup of the SSL pieces isn't documented here as its covered far better in other docs, and how to set it up with certbot to renew SSL certs, etc.
 
+You **must** ensure the proxy is setup to pass `X-Forwarded-For` and `X-Forwarded-Proto` headers.
+
 However, below is the proxy configuration I use to expose my Docker image in nginx. Note you will have to change the `proxy_pass` IP address to whatever IP you are hosting the app at on port `5000`:
 
 ```
