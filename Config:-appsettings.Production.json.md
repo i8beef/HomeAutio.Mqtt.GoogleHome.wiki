@@ -74,7 +74,6 @@ serviceAccountFile | Google ServiceAccount file for enabling REQUEST_SYNC and wi
 Setting | Usage
 --- | ---
 authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server, and used as a base address for the client to find the openid configuration for the built in identity server. That is, this should reflect the *full* public path to your application, such as "https://your.dyndns.com/google/home", or wherever you proxy that app through nginx.
-publicOrigin | The public URL of your application. Note that IdentityServer4 will combine this with the application's "PathBase" to form the URLs for the openid configuration. That is, this should be the public host address for your app, such as "https://your.dyndns.com", without any other paths tagged on.
 requireSSL | Turn on/off the OAuth server requiring communication over SSL.
 refreshTokenGracePeriod | Optionally allow refreshTokens to be reused within a grace period in seconds. Default's to 0.
 signingCerts | Array of information for signing certificates. See below for more information.
