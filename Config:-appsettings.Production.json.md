@@ -76,6 +76,7 @@ Setting | Usage
 authority | The URL of your application. Used by the OAuth implementation to validate tokens have been issued from the internal OAuth server, and used as a base address for the client to find the openid configuration for the built in identity server. That is, this should reflect the *full* public path to your application, such as "https://your.dyndns.com/google/home", or wherever you proxy that app through nginx.
 publicOrigin | The public URL of your application. Note that IdentityServer4 will combine this with the application's "PathBase" to form the URLs for the openid configuration. That is, this should be the public host address for your app, such as "https://your.dyndns.com", without any other paths tagged on.
 requireSSL | Turn on/off the OAuth server requiring communication over SSL.
+refreshTokenGracePeriod | Optionally allow refreshTokens to be reused within a grace period in seconds. Default's to 0.
 signingCerts | Array of information for signing certificates. See below for more information.
 clients | Array of Client information
 resources | Array of Resources
@@ -92,6 +93,7 @@ clientSecret | The Client secret you will provide to the Goolge Actions config (
 clientName | The Client name. Can be left default: Google Actions Client
 allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's security checks. Should be of the form "https://oauth-redirect.googleusercontent.com/r/YOUR_PROJECT_ID".
 refreshTokenLifetime | Optionally specifies how long Google Home's connection will survive without making a request. Set to 30 (days) by default, but can be set to a higher number if you don't use your Google Home much (i.e., 365 for a year, etc.)
+refreshTokenReuse | Optionally turn on refreshToken reuse instead of one-time use for this client. Defaults to false.
 
 ### Resources
 
