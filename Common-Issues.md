@@ -27,3 +27,14 @@ It turns out nginx is a little light on buffer allocation when proxying sites, a
     proxy_buffers 8 16k;
     proxy_buffer_size 16k;
 ```
+
+### Application links / forms point at the wrong URL
+
+This is an indicator that your proxy setup is not sending through X-Forward headers. Please see the documentation for your web server's proxy setup and make sure these are being provided.
+
+### Frequent having to relink in Google Home
+
+Disassociation from Google Home can be a symptom of several issues around authentication. Often this occurs due to refreshToken failures, which will be apparent in the log. There are a few settings you can use to try and change how refreshTokens are used to try and work around poor connections. While it's recommended to handle the underlying issues instead of using these, they are provided as options.
+
+1. Set the configuration value `oauth.refreshTokenGracePeriod`. When set to a non-zero value, this will allow for Google sending multiple commands requiring refresh token renewal with the same refreshToken within the grace period time. This can be handy when for some reason responses take longer than 5 seconds to return to Google, as it can send multiple requests in that time period, and eventually will leave itself without a valid token.
+2. Set the configuration value `refreshTokenReuse` on `oauth.clients`. This will make refreshTokens reusable instead of expiring after first use, so the same refresh token can be used until its expiration. In a worst case scenario, this can allow Google to make new token calls reliably all the way to the refresh token's expiration, so at least the window for it to fail will only happen around that expiration time. There are security repercussions to this setting should Google get hacked and leak their token store, but should be an acceptable risk for use here (i.e., its LESS secure, not INSECURE).
