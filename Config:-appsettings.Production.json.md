@@ -114,7 +114,7 @@ password | The password that you will login with during account linking in the G
 
 ## Signing Certificates
 
-The OAuth implementation requires signing certificates for token validation. If none are provided in the `appsettings.Production.json` file under `oauth.signingCerts`, it will fall back to generating a "developer" key in `config/tempkey.rsa`. It is highly recommended you replace this with a long lived signing key instead.
+The OAuth implementation requires signing certificates for token validation. If none are provided in the `appsettings.Production.json` file under `oauth.signingCerts`, it will fall back to generating a "developer" key in `config/tempkey.jwk`. It is highly recommended you replace this with a long lived signing key instead.
 
 Signing Key Setting | Usage
 --- | ---
