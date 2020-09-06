@@ -25,7 +25,7 @@ Signing certificates can be added to the config like below. You can add multiple
 
 In addition, after first start you should see some other files show up here as the application writes them out:
 
-1. `tempkey.rsa` - If you don't provide a signing certificate, this file will be generated to hold an automatically generated signing certificate so it persists between app restarts. Note that this has a very short expiration though, so if you want a stable implementation, you'll want to provide your own certificate.
+1. `tempkey.jwk` - If you don't provide a signing certificate, this file will be generated to hold an automatically generated signing certificate so it persists between app restarts. Note that this has a very short expiration though, so if you want a stable implementation, you'll want to provide your own certificate. You should immediately move off of this to your own certificate, as it isn't meant to be used except for development.
 2. `tokens.json` - Storage for OAuth tokens to persist between app restarts.
 
 # Docker Setup
@@ -45,7 +45,7 @@ This app runs on port 5000. This needs to be mapped to an exposed port. There is
 
 Mount | Usage
 --- | ---
-/app/config | Directory the app will use to write stored tokens (tokens.json), OAuth signing key config if not using your own (tempkey.rsa), and where googleDevices.json should be housed.
+/app/config | Directory the app will use to write stored tokens (tokens.json), OAuth signing key config if not using your own (tempkey.jwk), and where googleDevices.json should be housed.
 /app/logs | Logs directory
 
 ### Environment variables
@@ -60,4 +60,4 @@ The following files need to be created in the `config` directory. Pay special at
 
 1. See [appsettings.Production.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-appsettings.Production.json).
 2. See [googleDevice.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-GoogleDevices.json).
-3. (Optional) A file for Google Home Graph Service Account, if you decide to use Report State.
+3. A file for Google Home Graph Service Account, for Report State.
