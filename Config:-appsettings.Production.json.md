@@ -94,14 +94,6 @@ allowedRedirectUris | The "allowed" redirect URI to satisfy the OAuth server's s
 refreshTokenLifetime | Optionally specifies how long Google Home's connection will survive without making a request. Set to 30 (days) by default, but can be set to a higher number if you don't use your Google Home much (i.e., 365 for a year, etc.)
 refreshTokenReuse | Optionally turn on refreshToken reuse instead of one-time use for this client. Defaults to false.
 
-### Resources
-
-The OAuth resource that is used for Token scopes, etc. You probably don't want to change this.
-
-Resource Setting | Usage
---- | ---
-resourceName | The OAuth resource name. Can be left default.
-
 ### Users
 
 These are the valid users that you can use when linking in the Google Home app. You only need one, but can do more if you want. Subject ID just needs to be unique, and be left as a blank GUID (or any value actually) if you'd like.
