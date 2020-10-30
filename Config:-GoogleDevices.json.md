@@ -24,7 +24,7 @@ The JSON file is functionally a dictionary of device ID to device metadata.
     }
 
 ## Metadata
-Metadata generally follows the same structure that Google expects to be returned by a [SYNC intent](https://developers.google.com/actions/smarthome/create#provide-fulfillment), with a few changes.
+Metadata generally follows the same structure that Google expects to be returned by a [SYNC intent](https://developers.google.com/assistant/smarthome/reference/intent/sync), with a few changes.
 
     {
       "id": "zway/diningRoom/diningRoomLight",
