@@ -5,6 +5,7 @@ The file is arranged into sections to keep related config properties next to eac
 Setting | Usage
 --- | ---
 deviceConfigFile | File path to the Google Device configuration file.
+appPathBase | Base path the app is proxied at, if not root. E.g., if the app is proxied at "/google/home" (the recommendation), then this should be set to that value. Note, replaces earlier implementation requiring environment variable ASPNETCORE_PATHBASE.
 mqtt | MQTT related configuration values.
 googleHomeGraph | Google Home Graph API settings for enabling REQUEST_SYNC and willReportState functionality.
 oauth | OAuth related settings for authentication and authorization.
