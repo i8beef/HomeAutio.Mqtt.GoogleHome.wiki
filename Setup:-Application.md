@@ -34,7 +34,7 @@ This application is distributed in [Docker](https://hub.docker.com/r/i8beef/home
 
 Docker images are available for both `x86` and `arm32` (e.g., Raspberry Pi). The Docker image will expect volume mounts for the `config` and `logs` directories. You can create the image without the directories existing first, which will create them with some example files in them, but you will need to configure everything before starting the container or it will just fail to start.
 
-`docker run --restart=always --name homeautio.mqtt.googlehome --user=1000 -dit -p 5000:5000 -v config:/app/config -v logs:/app/logs -e ASPNETCORE_PATHBASE="/google/home" -e TZ=America/New_York i8beef/homeautio.mqtt.googlehome:latest`
+`docker run --restart=always --name homeautio.mqtt.googlehome --user=1000 -dit -p 5000:5000 -v config:/app/config -v logs:/app/logs -e TZ=America/New_York i8beef/homeautio.mqtt.googlehome:latest`
 
 ## Settings
 ### Ports
@@ -47,12 +47,6 @@ Mount | Usage
 --- | ---
 /app/config | Directory the app will use to write stored tokens (tokens.json), OAuth signing key config if not using your own (tempkey.jwk), and where googleDevices.json should be housed.
 /app/logs | Logs directory
-
-### Environment variables
-
-Environment Var | Usage
---- | ---
-ASPNETCORE_PATHBASE | This provides the root path of the nginx mapping to the application. So if you map "/google/home" to the the Docker image's endpoint, you'd use `-e ASPNETCORE_PATHBASE="/google/home"`. Not needed if you are exposing the app's root as the root of the host's web server directly.
 
 # Configuration
 
