@@ -79,7 +79,6 @@ requireSSL | Turn on/off the OAuth server requiring communication over SSL.
 refreshTokenGracePeriod | Optionally allow refreshTokens to be reused within a grace period in seconds. Default's to 0.
 signingCerts | Array of information for signing certificates. See below for more information.
 clients | Array of Client information
-resources | Array of Resources
 users | Array of Users
 
 ### Clients
