@@ -120,7 +120,7 @@ To generate a new signing cert you can execute the following on a Linux box. You
 #!/bin/bash
 
 openssl req -x509 -newkey rsa:4096 -sha256 -nodes -keyout signingKey.key -out signingKey.crt -subj "/CN=some.domain.com" -days 3650
-openssl pkcs12 -export -out signingKey.pfx -inkey signingKey.key -in signingKey.crt -certfile signingKey.crt
+openssl pkcs12 -export -out signingKey.pfx -inkey signingKey.key -in signingKey.crt
 ```
 
 This creates a certificate with a 10-year expiration date. You can adjust as needed. In the event that your certificate expires and you need to replace it with a new one, you can have multiple certificate records in the config file. Only the first one will be used for signing, but any additional ones will be valid for signature verification. After a day or two, any clients with live tokens should have already refreshed and gotten new tokens, and the old certificate and its configuration record can be removed.
