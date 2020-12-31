@@ -162,3 +162,17 @@ Types include:
       }
     ]
     ```
+
+6. LinearRange - Allows bi-directional mapping of two ranges automatically calculating equivalents.
+
+    ```
+    "valueMap": [
+      {
+        "type": "linearRange",
+        "googleMin": 0,
+        "googleMax": 100,
+        "mqttMin": 0,
+        "mqttMax": 254,
+      }
+    ]
+    ```
