@@ -7,9 +7,10 @@ Logging settings can be adjusted as needed for debugging purposes. The `Serilog.
     "WriteTo": [
       { "Name": "Console" },
       {
-        "Name": "RollingFile",
+        "Name": "File",
         "Args": {
-          "pathFormat": "logs/HomeAutio.Mqtt.GoogleHome.log",
+          "path": "logs/HomeAutio.Mqtt.GoogleHome.log",
+          "rollingInterval": "Day",
           "retainedFileCountLimit": 31
         }
       }
