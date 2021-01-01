@@ -50,7 +50,6 @@ Metadata generally follows the same structure that Google expects to be returned
           "state": {
             "on": {
               "topic": "zway/diningRoom/diningRoomLight",
-              "googleType": "bool",
               "valueMap": null
           }
         }
@@ -100,7 +99,6 @@ Values are a an object with the following format:
     "state": {
       "currentModeSettings.input source": {
         "topic": "harmony/default/activity",
-        "googleType": "string",
         "valueMap": [
           { "mqtt": "Watch TV", "type": "value", "google": "tv" },
           { "mqtt": "Watch Shield TV", "type": "value", "google": "media player" },
