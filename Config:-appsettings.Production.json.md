@@ -21,6 +21,7 @@ brokerUsername | MQTT Broker username, if applicable.
 brokerPassword | MQTT Broker password, if applicable.
 brokerUseTls | Whether TLS should be enabled or not.
 brokerTlsSettings | TLS settings to use when TLS is enabled.
+topicRoot | (optional) Overrides default "google/home" MQTT topic root for all auto-published messages.
 
 ### MQTT Broker TLS Settings
 
@@ -41,7 +42,8 @@ When using TLS with the broker, additional settings can be specified.
           "passPhrase": ""
         }
       ]
-    }
+    },
+    "topicRoot": "google/home"
   }
 }
 ```
