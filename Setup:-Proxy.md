@@ -1,4 +1,4 @@
-Google will require that you expose the application through SSL/TLS on port 443. This app does not expose functionality for configuring an SSL certificate and exposing it directly, so you are expected to configure an nginx proxy that handles the SSL setup. Setup of the SSL pieces isn't documented here as its covered far better in other docs, and how to set it up with certbot to renew SSL certs, etc.
+Google will require that you expose the application through SSL/TLS on port 443. This app does not expose functionality for configuring an SSL certificate and exposing it directly, so you are expected to configure an nginx proxy that handles the SSL setup. Setup of the SSL pieces isn't documented here as its covered far better in other docs, and how to set it up with certbot to renew SSL certs, etc. You must use a proper CA issued certificate (like from LetsEncrypt), self-signed certificates will not work.
 
 You **must** ensure the proxy is setup to pass `X-Forwarded-For` and `X-Forwarded-Proto` headers.
 
