@@ -1,12 +1,15 @@
 This application can be run as a standalone application or as a Docker image. For standalone setup, precompiled releases are available [here](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/releases).
 
+# appsettings.Production.json
+
+The primary configuration file `appsettings.Production.json` must be provided to override all configuration defaults. This file must exist in the application root directory. A default file to get started [can be found here](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/blob/master/src/HomeAutio.Mqtt.GoogleHome/appsettings.json). More information about the available settings [can be found here](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-appsettings.Production.json).
+
 # Config Directory
 
-All configuration is expected by default to be in an app-relative `config` directory. There are several specific files.
+All other supporting configuration is expected by default to be in an app-relative `config` directory. There are several specific files.
 
-1. `appsettings.Production.json` - Provides overrides for application configuration. You can copy the appsettings.json file from the application as a start.
-2. `googleDevices.json` - Provides device configuration including MQTT mappings, etc. A sample is provided in the application, but application will start without one (i.e., with no devices configured). Actual path is configurable in appsettings if you want to change it.
-3. `signingCert.pfx` - (Recommended) If you want to use your own generated signing certificate you should put them in this directory and configure them in `appsettings.production.json`. The app will start without this configuration, and generate a temporary key, but you shouldn't use that beyond testing.
+1. `googleDevices.json` - Provides device configuration including MQTT mappings, etc. A sample is provided in the application, but application will start without one (i.e., with no devices configured). Actual path is configurable in appsettings if you want to change it.
+2. `signingCert.pfx` - (Recommended) If you want to use your own generated signing certificate you should put them in this directory and configure them in `appsettings.production.json`. The app will start without this configuration, and generate a temporary key, but you shouldn't use that beyond testing.
 
 Signing certificates can be added to the config like below. You can add multiple signing certificates to allow for rolling out new certs if your original is about to expire. The first certificate specified in the array will always be the current active signing certificate, but when its close to expiration, you can add a new certificate as the first item in the array, and the old certificate will remain active for message validation until its expiration so that consumers can roll over to the new signing certificate seamlessly.
 
