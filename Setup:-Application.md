@@ -65,8 +65,8 @@ Mount | Usage
 
 # Configuration
 
-The following files need to be created in the `config` directory. Pay special attention to the notes on the appsettings.Production.json documentation around signing certificate generation. *You almost certainly want to do that.*
+The following files need to be created. Pay special attention to the notes on the appsettings.Production.json documentation around signing certificate generation. *You almost certainly want to do that.*
 
-1. See [appsettings.Production.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-appsettings.Production.json).
-2. See [googleDevice.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-GoogleDevices.json).
-3. A file for Google Home Graph Service Account, for Report State.
+1. `appsettings.Production.json` - See [appsettings.Production.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-appsettings.Production.json).
+2. `config/googleDevices.json` - See [googleDevice.json documentation](https://github.com/i8beef/HomeAutio.Mqtt.GoogleHome/wiki/Config:-GoogleDevices.json). Name can be specified in config.
+3. `config/serviceAccount.json` - A file for Google Home Graph Service Account, for Report State. Name can be specified in config.
