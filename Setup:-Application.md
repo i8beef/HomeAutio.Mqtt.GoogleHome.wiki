@@ -38,10 +38,11 @@ This application is distributed in [Docker](https://github.com/i8beef/HomeAutio.
 Docker images are available for both `x86` and `arm32` (e.g., Raspberry Pi). The Docker image will expect volume mounts for the `config` and `logs` directories. You can create the image without the directories existing first, which will create them with some example files in them, but you will need to configure everything before starting the container or it will just fail to start.
 
 ```
-docker run --restart=always \
-  --name homeautio.mqtt.googlehome \
-  --user=1000 \
+docker run
   -dit \
+  --name homeautio.mqtt.googlehome \
+  --restart=always \
+  --user=1000 \
   -p 5000:5000 \
   -v appsettings.Production.json:/app/appsettings.Production.json:ro \
   -v config:/app/config \
